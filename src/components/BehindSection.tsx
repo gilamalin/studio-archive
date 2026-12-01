@@ -13,7 +13,7 @@ export function BehindSection() {
           </h1>
         </div>
 
-        {/* Top Tier: Flat Surface 3-Column Pivot Bar (No Drop Shadow) */}
+        {/* Top Tier: Flat Surface 3-Column Pivot Bar */}
         <div className="mb-6 overflow-hidden rounded-md border border-white/[0.08] bg-[#1A1D24]">
           <div className="grid grid-cols-1 divide-y divide-white/[0.08] md:grid-cols-3 md:divide-x md:divide-y-0">
             {behindData.pivotStages.map((stage, idx) => (
@@ -29,7 +29,11 @@ export function BehindSection() {
                     <ArrowRight className="hidden h-3.5 w-3.5 text-[var(--text-muted)]/50 md:block" />
                   )}
                 </div>
-                <h2 className="mt-1.5 text-sm font-extrabold text-[var(--text)] sm:text-base">
+                <h2
+                  className={`mt-1.5 text-sm font-extrabold sm:text-base ${
+                    stage.highlight ? "text-[#F3C94C]" : "text-[var(--text)]"
+                  }`}
+                >
                   {stage.title}
                 </h2>
                 <p className="mt-1 text-xs font-medium leading-snug text-[var(--text-muted)]">
@@ -40,40 +44,36 @@ export function BehindSection() {
           </div>
         </div>
 
-        {/* Bottom Tier: Asymmetric 5:7 Flat Surface Split */}
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+        {/* Bottom Tier: Asymmetric 5:7 Flat Surface Split with Dark Header Bars */}
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Left 5 cols: Pipeline + Short Dev Notes */}
-          <div className="flex flex-col gap-5 lg:col-span-5">
-            <div className="rounded-md border border-white/[0.08] bg-[#1A1D24] p-5">
-              <h2 className="text-base font-extrabold text-[var(--text)]">
-                {behindData.pipelineTitle}
-              </h2>
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <div className="overflow-hidden rounded-md border border-white/[0.08] bg-[#1A1D24]">
+              <div className="border-b border-white/[0.08] bg-[#14171D] px-5 py-3">
+                <h2 className="text-sm font-extrabold text-white">
+                  {behindData.pipelineTitle}
+                </h2>
+              </div>
 
-              {behindData.pipelineTools.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {behindData.pipelineTools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded-sm border border-white/10 bg-[#111318] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--text-muted)]"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              <div className="mt-3 divide-y divide-white/[0.08] border-t border-white/[0.08]">
+              <div className="divide-y divide-white/[0.06] px-5">
                 {behindData.pipelineItems.map((item) => (
-                  <div key={item.label} className="py-3 last:pb-0">
-                    <div className="flex items-baseline justify-between gap-2">
+                  <div key={item.label} className="py-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold text-[var(--text)] sm:text-sm">
                         {item.label}
                       </span>
-                      <span className="tabular-nums font-mono text-xs font-black text-[var(--accent)]">
-                        {item.metric}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {item.metric.split(" · ").map((tool) => (
+                          <span
+                            key={tool}
+                            className="rounded-sm border border-white/10 bg-[#14171D] px-2 py-0.5 text-[11px] font-semibold text-[#D4D8E1]"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <p className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">
+                    <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
                       {item.detail}
                     </p>
                   </div>
@@ -81,18 +81,19 @@ export function BehindSection() {
               </div>
             </div>
 
-            {/* Short Dev Notes */}
-            <div className="rounded-md border border-white/[0.08] bg-[#1A1D24] p-5">
-              <h2 className="text-base font-extrabold text-[var(--text)]">
-                개발 노트
-              </h2>
-              <div className="mt-3 divide-y divide-white/[0.08] border-t border-white/[0.08]">
+            {/* Understated Appendix: Behind-the-Scenes Notes */}
+            <div className="rounded-md border border-dashed border-white/12 bg-transparent px-5 py-4">
+              <div className="text-xs font-extrabold tracking-wide text-[var(--text-muted)]">
+                비하인드
+              </div>
+
+              <div className="mt-3 space-y-3">
                 {behindData.devNotes.map((note) => (
-                  <div key={note.date} className="py-3 last:pb-0">
-                    <div className="text-xs font-bold text-[var(--text)] sm:text-sm">
+                  <div key={note.date}>
+                    <div className="text-xs font-bold text-[var(--text)]/90">
                       {note.title}
                     </div>
-                    <p className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">
+                    <p className="mt-0.5 text-xs font-medium leading-relaxed text-[var(--text-muted)]/85">
                       {note.summary}
                     </p>
                   </div>
@@ -101,25 +102,27 @@ export function BehindSection() {
             </div>
           </div>
 
-          {/* Right 7 cols: 2 Real Technical Solutions */}
-          <div className="rounded-md border border-white/[0.08] bg-[#1A1D24] p-5 lg:col-span-7">
-            <h2 className="text-base font-extrabold text-[var(--text)]">
-              {behindData.techTitle}
-            </h2>
+          {/* Right 7 cols: Real Technical Solutions */}
+          <div className="overflow-hidden rounded-md border border-white/[0.08] bg-[#1A1D24] lg:col-span-7">
+            <div className="border-b border-white/[0.08] bg-[#14171D] px-5 py-3">
+              <h2 className="text-sm font-extrabold text-white">
+                {behindData.techTitle}
+              </h2>
+            </div>
 
-            <div className="mt-4 divide-y divide-white/[0.08] border-t border-white/[0.08]">
+            <div className="divide-y divide-white/[0.12]">
               {behindData.techSolutions.map((item) => (
-                <article key={item.id} className="py-5 last:pb-0">
+                <article key={item.id} className="px-5 py-6">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-sm border border-white/10 bg-[#111318] px-2 py-0.5 text-[11px] font-bold text-[var(--accent)]">
+                    <span className="rounded-sm border border-[var(--accent)]/35 bg-[#111318] px-2 py-0.5 text-[11px] font-bold text-[#F3C94C]">
                       {item.tag}
                     </span>
-                    <h3 className="text-base font-extrabold text-[var(--text)]">
+                    <h3 className="text-sm font-extrabold text-[var(--text)] sm:text-base">
                       {item.title}
                     </h3>
                   </div>
 
-                  <div className="mt-3 space-y-2.5">
+                  <div className="mt-3 space-y-2">
                     <div className="border-l-2 border-l-white/15 pl-3">
                       <span className="text-[11px] font-bold text-[var(--text-muted)]">
                         문제
@@ -129,7 +132,7 @@ export function BehindSection() {
                       </p>
                     </div>
                     <div className="border-l-2 border-l-[var(--accent)] pl-3">
-                      <span className="text-[11px] font-bold text-[var(--accent)]">
+                      <span className="text-[11px] font-bold text-[var(--text)]">
                         해결
                       </span>
                       <p className="mt-0.5 text-xs font-semibold leading-relaxed text-[var(--text)]/90 sm:text-sm">

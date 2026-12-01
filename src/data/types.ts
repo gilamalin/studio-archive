@@ -67,15 +67,24 @@ export interface GuideStepPanel {
   steps: string[];
 }
 
+export interface SystemShortcut {
+  key: string;
+  label: string;
+}
+
 export interface StageRule {
   id: string;
   index: string;
   name: string;
+  category: string;
+  players: string;
   modeTag: string;
   winCondition: string;
   singleRule: string;
   multiRule: string;
-  scoringRule: string;
+  gimmick: string;
+  mediaSrc: string;
+  expectedPath: string;
 }
 
 export interface MultiplayerGuide {
@@ -88,6 +97,7 @@ export interface GuideData {
   headline: string;
   subcopy: string;
   keyBindings: KeyBinding[];
+  systemShortcuts: SystemShortcut[];
   customizeGuide: GuideStepPanel;
   stageSelectGuide: GuideStepPanel;
   stagesHeadline: string;

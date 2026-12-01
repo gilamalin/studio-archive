@@ -12,16 +12,22 @@ function GuideMediaPanel({ panel }: { panel: GuideStepPanel }) {
 
   return (
     <div className="grid h-full grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-      <div className="flex flex-col justify-between rounded-md border border-white/[0.08] bg-[#1A1D24] p-5 lg:col-span-5">
-        <p className="text-sm font-bold text-[var(--text)]">{panel.summary}</p>
+      <div className="flex flex-col overflow-hidden rounded-md border border-white/[0.08] bg-[#1A1D24] lg:col-span-7">
+        {/* Distinct Top Summary Header Bar */}
+        <div className="border-b border-white/[0.08] bg-[#14171D] px-5 py-3.5">
+          <p className="text-[15px] font-extrabold leading-snug text-white">
+            {panel.summary}
+          </p>
+        </div>
 
-        <ol className="mt-4 divide-y divide-white/[0.08] border-t border-white/[0.08]">
+        {/* Subordinate 3-Row Step List */}
+        <ol className="grid flex-1 grid-rows-3 divide-y divide-white/[0.06] px-5">
           {panel.steps.map((step, idx) => (
             <li
               key={step}
-              className="flex items-start gap-2.5 py-3 text-sm font-semibold leading-snug text-[var(--text)]/90 last:pb-0"
+              className="flex items-center gap-3 py-2 text-[13px] font-medium leading-snug text-[#B8BDC7]"
             >
-              <span className="mt-0.5 font-mono text-xs font-black text-[var(--accent)]">
+              <span className="font-mono text-[11px] font-bold text-[#F3C94C]/80">
                 0{idx + 1}
               </span>
               <span>{step}</span>
@@ -30,7 +36,7 @@ function GuideMediaPanel({ panel }: { panel: GuideStepPanel }) {
         </ol>
       </div>
 
-      <div className="order-first relative aspect-video h-full w-full overflow-hidden rounded-md border border-white/10 bg-[#0E1014] shadow-[0_16px_40px_rgba(0,0,0,0.45)] lg:order-none lg:col-span-7 lg:aspect-auto">
+      <div className="order-first relative aspect-video h-full w-full overflow-hidden rounded-md border border-white/[0.08] bg-[#0E1014] lg:order-none lg:col-span-5 lg:aspect-auto">
         {hasMedia ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -39,8 +45,8 @@ function GuideMediaPanel({ panel }: { panel: GuideStepPanel }) {
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full min-h-[220px] w-full flex-col items-center justify-center gap-3 bg-[var(--surface-alt)] px-4 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-md border border-white/10 bg-[var(--surface)] text-[var(--accent)]">
+          <div className="flex h-full min-h-[200px] w-full flex-col items-center justify-center gap-2.5 bg-[var(--surface-alt)] px-4 text-center">
+            <div className="flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-[var(--surface)] text-[var(--accent)]">
               <ImageIcon className="h-5 w-5 stroke-[2.2]" />
             </div>
             <code className="rounded-sm border border-white/10 bg-[var(--surface)] px-2.5 py-1 font-mono text-xs font-bold text-[var(--text-muted)]">
@@ -64,8 +70,8 @@ export function BasicGuideSection() {
 
   return (
     <section className="bg-[var(--bg)]">
-      <div className="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 lg:pt-10 lg:pb-8">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="mx-auto max-w-6xl px-4 pt-7 pb-5 sm:px-6 lg:pt-8 lg:pb-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <span className="inline-block h-5 w-1 rounded-xs bg-[var(--accent)]" />
             <h1 className="text-xl font-black tracking-tight text-[var(--text)] sm:text-2xl">
@@ -97,29 +103,22 @@ export function BasicGuideSection() {
           </div>
         </div>
 
-        {/* Fixed Desktop Height Container -> 0px Layout Shift Between Tabs */}
-        <div className="lg:h-[348px]">
+        {/* Compact Fixed Desktop Height Container -> 0px Layout Shift, Tight Vertical Density */}
+        <div className="lg:h-[224px]">
           {activeTab === "keys" && (
-            <div className="grid h-full grid-cols-2 gap-3 lg:grid-cols-3 lg:grid-rows-2">
-              {guideData.keyBindings.map((binding) => {
-                const isPhysics = binding.category === "물리";
-                return (
+            <div className="flex h-full flex-col justify-between gap-2">
+              <div className="grid flex-1 grid-cols-2 gap-2 lg:grid-cols-3 lg:grid-rows-2">
+                {guideData.keyBindings.map((binding) => (
                   <div
                     key={binding.action}
-                    className="flex flex-col justify-between rounded-md border border-white/[0.08] bg-[#1A1D24] p-4 sm:p-5"
+                    className="flex flex-col justify-between rounded-md border border-white/[0.08] bg-[#1A1D24] px-4 py-2.5"
                   >
-                    <span
-                      className={`text-[11px] font-bold ${
-                        isPhysics
-                          ? "text-[var(--accent)]"
-                          : "text-[var(--text-muted)]"
-                      }`}
-                    >
+                    <span className="text-[11px] font-bold text-[var(--text-muted)]">
                       {binding.category}
                     </span>
 
-                    <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
-                      <span className="text-sm font-extrabold text-[var(--text)] sm:text-base">
+                    <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+                      <span className="text-sm font-extrabold text-white sm:text-[15px]">
                         {binding.action}
                       </span>
 
@@ -127,7 +126,7 @@ export function BasicGuideSection() {
                         {binding.keys.map((key) => (
                           <kbd
                             key={key}
-                            className="inline-flex min-w-7 items-center justify-center rounded-sm border border-white/15 bg-[#111318] px-2 py-1 font-mono text-[11px] font-bold text-[var(--text)] sm:min-w-8 sm:px-2.5 sm:text-xs"
+                            className="inline-flex min-w-7 items-center justify-center rounded-sm border border-white/20 border-b-2 border-b-black/60 bg-[#111318] px-2 py-0.5 font-mono text-[11px] font-bold text-white sm:px-2 sm:text-xs"
                           >
                             {key}
                           </kbd>
@@ -135,8 +134,25 @@ export function BasicGuideSection() {
                       </div>
                     </div>
                   </div>
-                );
-              })}
+                ))}
+              </div>
+
+              {/* Equal-Width System Shortcuts Strip (Muted Footer Legend) */}
+              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-white/[0.08] bg-white/[0.06] sm:grid-cols-3 lg:grid-cols-6">
+                {guideData.systemShortcuts.map((shortcut) => (
+                  <div
+                    key={shortcut.key}
+                    className="flex items-center justify-between gap-2 bg-[#14171D] px-3 py-2 lg:justify-center"
+                  >
+                    <kbd className="inline-flex min-w-7 shrink-0 items-center justify-center rounded-sm border border-white/15 bg-[#0E1014] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white/90">
+                      {shortcut.key}
+                    </kbd>
+                    <span className="truncate text-xs font-semibold text-[var(--text)]/90">
+                      {shortcut.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 

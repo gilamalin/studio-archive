@@ -41,10 +41,10 @@ export function NextProjectsSection() {
                     {project.genre}
                   </span>
                   <span
-                    className={`rounded-sm border px-2 py-0.5 font-mono text-[11px] font-bold ${
+                    className={`rounded-sm border px-2 py-0.5 text-[11px] font-bold ${
                       isPrototype
-                        ? "border-[var(--accent)] text-[var(--accent)]"
-                        : "border-white/15 text-[var(--text-muted)]"
+                        ? "border-white/35 bg-[#111318] text-white"
+                        : "border-white/15 bg-[#111318] text-[var(--text-muted)]"
                     }`}
                   >
                     {project.stage}

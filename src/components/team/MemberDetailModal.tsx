@@ -44,17 +44,12 @@ export function MemberDetailModal({ member, onClose }: MemberDetailModalProps) {
       >
         {/* Modal Header (No numbering, single X close button) */}
         <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#111318] px-5 py-4">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <h3
-              id="member-modal-title"
-              className="truncate text-base font-black text-[var(--text)] sm:text-lg"
-            >
-              {member.name}
-            </h3>
-            <span className="font-mono text-[11px] font-bold text-[var(--accent)]">
-              {member.handle}
-            </span>
-          </div>
+          <h3
+            id="member-modal-title"
+            className="truncate text-base font-black text-[var(--text)] sm:text-lg"
+          >
+            {member.name}
+          </h3>
 
           <button
             type="button"
@@ -99,7 +94,7 @@ export function MemberDetailModal({ member, onClose }: MemberDetailModalProps) {
             {member.tools.map((tool) => (
               <span
                 key={tool}
-                className="rounded-sm border border-white/10 bg-[#111318] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--text-muted)]"
+                className="rounded-sm border border-white/10 bg-[#111318] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-muted)]"
               >
                 {tool}
               </span>

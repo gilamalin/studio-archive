@@ -41,7 +41,7 @@ export function TeamSection() {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <span className="font-mono text-sm font-black text-[var(--accent)]">
+                      <span className="font-mono text-sm font-bold text-[var(--text-muted)]">
                         {member.index}
                       </span>
                     )}
@@ -49,14 +49,9 @@ export function TeamSection() {
 
                   {/* Bio & Roles */}
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h2 className="text-base font-extrabold text-[var(--text)]">
-                        {member.name}
-                      </h2>
-                      <span className="font-mono text-[11px] font-bold text-[var(--accent)]">
-                        {member.handle}
-                      </span>
-                    </div>
+                    <h2 className="text-base font-extrabold text-[var(--text)]">
+                      {member.name}
+                    </h2>
 
                     <p className="mt-1 text-xs font-medium text-[var(--text-muted)] sm:text-sm">
                       {member.oneLiner}
