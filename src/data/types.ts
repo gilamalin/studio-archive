@@ -179,7 +179,7 @@ export interface NextProjectTeaser {
   index: string;
   title: string;
   genre: string;
-  stage: "기획" | "프로토타입";
+  stage: "기획" | "프로토타입" | "개발중";
   oneLiner: string;
 }
 

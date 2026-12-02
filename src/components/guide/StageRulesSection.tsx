@@ -70,27 +70,27 @@ export function StageRulesSection() {
         {/* Full-Width Stage Card: Dark Header Bar + 5:7 Media & Rules Split */}
         <div className="rounded-md border border-white/[0.08] bg-[#1A1D24]">
           {/* Dark Top Header Bar */}
-          <div className="flex items-center gap-2 rounded-t-md border-b border-white/[0.08] bg-[#14171D] px-4 py-3 sm:px-5 sm:py-3.5">
+          <div className="flex items-stretch gap-2 rounded-t-md border-b border-white/[0.08] bg-[#14171D] px-4 py-3 sm:items-center sm:px-5 sm:py-3.5">
             <div ref={dropdownRef} className="relative min-w-0 flex-1">
               <button
                 type="button"
                 aria-haspopup="listbox"
                 aria-expanded={isDropdownOpen}
                 onClick={() => setIsDropdownOpen((prev) => !prev)}
-                className={`flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-md border bg-[#0E1014] px-3.5 text-left transition-colors ${
+                className={`flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-md border bg-[#0E1014] px-3 py-2 text-left transition-colors sm:px-3.5 ${
                   isDropdownOpen
                     ? "border-[var(--accent)]"
                     : "border-white/15 hover:border-white/30"
                 }`}
               >
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="font-mono text-xs font-bold text-[#F3C94C]/85">
+                <div className="flex min-w-0 items-baseline gap-2 sm:items-center sm:gap-2.5">
+                  <span className="shrink-0 font-mono text-xs font-bold text-[#F3C94C]/85">
                     {activeStage.index}
                   </span>
-                  <span className="truncate text-sm font-extrabold text-white">
+                  <span className="break-keep text-[13px] font-extrabold leading-snug text-white sm:text-sm">
                     {activeStage.name}
                   </span>
-                  <span className="hidden shrink-0 rounded-sm border border-white/10 bg-[#1A1D24] px-1.5 py-0.5 text-[11px] font-bold text-[var(--text-muted)] sm:inline-block">
+                  <span className="hidden shrink-0 rounded-sm border border-white/10 bg-[#1A1D24] px-1.5 py-0.5 text-[11px] font-bold text-[var(--text-muted)] md:inline-block">
                     {activeStage.category}
                   </span>
                 </div>
@@ -120,21 +120,21 @@ export function StageRulesSection() {
                         role="option"
                         aria-selected={isSelected}
                         onClick={() => selectById(stage.id)}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-sm px-2.5 py-2 text-left text-xs transition-colors ${
+                        className={`flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-sm px-2.5 py-2 text-left text-xs transition-colors sm:items-center ${
                           isSelected
                             ? "bg-[#1E222B] text-[var(--accent)]"
                             : "text-[var(--text)] hover:bg-[#1A1D24]"
                         }`}
                       >
-                        <div className="flex min-w-0 items-center gap-2">
-                          <span className="font-mono text-[11px] font-bold text-[var(--text-muted)]">
+                        <div className="flex min-w-0 items-baseline gap-2">
+                          <span className="shrink-0 font-mono text-[11px] font-bold text-[var(--text-muted)]">
                             {stage.index}
                           </span>
-                          <span className="truncate font-bold">
+                          <span className="break-keep font-bold leading-snug">
                             {stage.name}
                           </span>
                         </div>
-                        <span className="shrink-0 text-[11px] font-medium text-[var(--text-muted)]">
+                        <span className="shrink-0 text-[10px] font-medium text-[var(--text-muted)] sm:text-[11px]">
                           {stage.category.replace("스포츠 · ", "")}
                         </span>
                       </button>
@@ -153,21 +153,21 @@ export function StageRulesSection() {
                         role="option"
                         aria-selected={isSelected}
                         onClick={() => selectById(stage.id)}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-sm px-2.5 py-2 text-left text-xs transition-colors ${
+                        className={`flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-sm px-2.5 py-2 text-left text-xs transition-colors sm:items-center ${
                           isSelected
                             ? "bg-[#1E222B] text-[var(--accent)]"
                             : "text-[var(--text)] hover:bg-[#1A1D24]"
                         }`}
                       >
-                        <div className="flex min-w-0 items-center gap-2">
-                          <span className="font-mono text-[11px] font-bold text-[var(--text-muted)]">
+                        <div className="flex min-w-0 items-baseline gap-2">
+                          <span className="shrink-0 font-mono text-[11px] font-bold text-[var(--text-muted)]">
                             {stage.index}
                           </span>
-                          <span className="truncate font-bold">
+                          <span className="break-keep font-bold leading-snug">
                             {stage.name}
                           </span>
                         </div>
-                        <span className="shrink-0 text-[11px] font-medium text-[var(--text-muted)]">
+                        <span className="shrink-0 text-[10px] font-medium text-[var(--text-muted)] sm:text-[11px]">
                           {stage.category}
                         </span>
                       </button>
@@ -183,7 +183,7 @@ export function StageRulesSection() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="이전 스테이지"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-white/10 bg-[#0E1014] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex h-10 w-9 cursor-pointer items-center justify-center rounded-md border border-white/10 bg-[#0E1014] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <ChevronLeft className="h-4 w-4 stroke-[2.2]" />
               </button>
@@ -191,7 +191,7 @@ export function StageRulesSection() {
                 type="button"
                 onClick={handleNext}
                 aria-label="다음 스테이지"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-white/10 bg-[#0E1014] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex h-10 w-9 cursor-pointer items-center justify-center rounded-md border border-white/10 bg-[#0E1014] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <ChevronRight className="h-4 w-4 stroke-[2.2]" />
               </button>

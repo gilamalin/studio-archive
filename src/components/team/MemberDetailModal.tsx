@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { X } from "lucide-react";
+import { BrandIcon } from "@/components/BrandIcons";
 import { siteMeta } from "@/data/site";
 import type { TeamMember } from "@/data/types";
 
@@ -89,17 +90,20 @@ export function MemberDetailModal({ member, onClose }: MemberDetailModalProps) {
             </ul>
           </div>
 
-          {/* Tools / Stack */}
-          <div className="flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
-            {member.tools.map((tool) => (
-              <span
-                key={tool}
-                className="rounded-sm border border-white/10 bg-[#111318] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-muted)]"
+          {/* Optional GitHub Link */}
+          {member.githubUrl.trim().length > 0 && (
+            <div className="flex justify-end border-t border-white/10 pt-4">
+              <a
+                href={member.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-sm border border-white/15 bg-[#111318] px-3 font-mono text-xs font-bold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                {tool}
-              </span>
-            ))}
-          </div>
+                <BrandIcon label="GitHub" className="h-3.5 w-3.5 shrink-0" />
+                <span>GitHub</span>
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </div>

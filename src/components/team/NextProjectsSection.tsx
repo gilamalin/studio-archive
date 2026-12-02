@@ -3,7 +3,7 @@ import { teamData } from "@/data/team";
 export function NextProjectsSection() {
   return (
     <section className="bg-[var(--bg)]">
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">
+      <div className="mx-auto max-w-6xl px-4 pt-6 pb-12 sm:px-6 lg:pt-8 lg:pb-14">
         <div className="mb-5 flex items-center gap-2.5">
           <span className="inline-block h-5 w-1 rounded-xs bg-[var(--accent)]" />
           <h2 className="text-xl font-black tracking-tight text-[var(--text)] sm:text-2xl">
@@ -14,7 +14,8 @@ export function NextProjectsSection() {
         {/* Flat Surface Index Container (Unified with Pages 2 & 3) */}
         <div className="divide-y divide-white/[0.08] rounded-md border border-white/[0.08] bg-[#1A1D24] px-5">
           {teamData.nextProjects.map((project) => {
-            const isPrototype = project.stage === "프로토타입";
+            const isActiveStage =
+              project.stage === "개발중" || project.stage === "프로토타입";
             return (
               <div
                 key={project.id}
@@ -24,7 +25,7 @@ export function NextProjectsSection() {
                   <span
                     aria-hidden="true"
                     className={`inline-block h-2 w-2 shrink-0 rounded-[2px] ${
-                      isPrototype ? "bg-[var(--accent)]" : "bg-white/25"
+                      isActiveStage ? "bg-[var(--accent)]" : "bg-white/25"
                     }`}
                   />
                   <span className="text-base font-extrabold tracking-tight text-[var(--text)]">
@@ -42,7 +43,7 @@ export function NextProjectsSection() {
                   </span>
                   <span
                     className={`rounded-sm border px-2 py-0.5 text-[11px] font-bold ${
-                      isPrototype
+                      isActiveStage
                         ? "border-white/35 bg-[#111318] text-white"
                         : "border-white/15 bg-[#111318] text-[var(--text-muted)]"
                     }`}
