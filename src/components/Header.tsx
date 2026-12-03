@@ -55,9 +55,28 @@ export function Header() {
         <Link
           href="/"
           onClick={() => setVisualIndex(0)}
-          className="inline-flex items-center gap-2.5 tracking-tight text-[var(--text)]"
+          className="inline-flex items-center gap-2 tracking-tight text-[var(--text)]"
         >
-          <span className="inline-block h-2 w-2 rounded-[2px] bg-[var(--accent)]" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            className="h-6 w-6 shrink-0"
+          >
+            <rect
+              x="0.75"
+              y="0.75"
+              width="30.5"
+              height="30.5"
+              rx="7"
+              fill="#14161B"
+              stroke="#FFFFFF"
+              strokeOpacity="0.14"
+              strokeWidth="1.5"
+            />
+            <path d="M6 7H16V10.5H9.5V14.25H14V17.5H9.5V25H6V7Z" fill="#EAB308" />
+            <path d="M26 25H16V21.5H22.5V17.75H18V14.5H22.5V7H26V25Z" fill="#F2F2ED" />
+          </svg>
           <span className="text-sm font-black tracking-wide sm:text-base">
             {siteMeta.studioName}
           </span>
